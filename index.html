@@ -190,6 +190,13 @@ html.ok #load{ visibility:visible; }
   #disp.vo{ font-size:clamp(22px, 6.2vw, 40px); max-width:none; }
   #noticed{ left:18px; right:18px; width:auto; bottom:auto; top:calc(env(safe-area-inset-top,0px) + 120px); }
 }
+/* near-square screens: a narrow panel top-left under the status pips, clear of centred scene titles */
+@media (max-aspect-ratio: 1/1) and (min-aspect-ratio: 4/5){
+  #noticed{ left:calc(env(safe-area-inset-left,0px) + 18px); right:auto; width:29vw; top:calc(env(safe-area-inset-top,0px) + 100px); padding:12px 14px 10px; }
+  #noticed.r{ left:auto; right:calc(env(safe-area-inset-right,0px) + 18px); top:calc(env(safe-area-inset-top,0px) + 70px); width:33vw; }
+  #noticed .nh{ font-size:10px; letter-spacing:.18em; }
+  #noticed ul{ font-size:clamp(13px, 1.9vw, 21px); line-height:1.35; }
+}
 </style>
 </head>
 <body>
@@ -2032,7 +2039,7 @@ function noticedShow(v) {
   if (!NOTICED.el) { NOTICED.el = $('#noticed'); NOTICED.list = $('#noticed ul'); }
   const sl = SLIDES[D.slide];
   if (v && sl.noticed) {
-    if (NOTICED.slide !== D.slide) { NOTICED.list.innerHTML = sl.noticed.lines.map(l => `<li>${l}</li>`).join(''); NOTICED.slide = D.slide; }
+    if (NOTICED.slide !== D.slide) { NOTICED.list.innerHTML = sl.noticed.lines.map(l => `<li>${l}</li>`).join(''); NOTICED.slide = D.slide; NOTICED.el.classList.toggle('r', !!sl.noticed.right); }
     NOTICED.el.classList.add('on');
   } else NOTICED.el.classList.remove('on');
 }
@@ -2087,7 +2094,7 @@ function buildSlides() {
     { shots: [{ s: S.draft }], loc: 'THE DRAFT', ov: '0200', vo: V('draft'), dwell: dw('draft', 4.6), tdur: 1.9, sub: 'Omissions are the most common scribe error. Fictional example.',
       noticed: { at: VEND('draft', 's5') + .5, lines: ['She said she doesn’t feel safe going home.', 'Safeguarding conversation needed first.', 'Not ready for discharge.'] } },
     { shots: [{ s: S.heard }], loc: 'TRANSCRIPT', ov: '2000', vo: V('heard'), dwell: dw('heard', 3.6), tdur: 1.8, sub: 'Speech differences: Draper et al., 2025 (preprint). Accent findings are mixed across studies.',
-      noticed: { at: VEND('heard', 's6') + .3, lines: ['Check this note with extra care.', 'Offer to switch it off, and write it yourself.', 'Make reasonable adjustments.'] } },
+      noticed: { at: VEND('heard', 's6') + .3, right: true, lines: ['Check this note with extra care.', 'Offer to switch it off, and write it yourself.', 'Make reasonable adjustments.'] } },
     { shots: [{ s: S.time }], loc: 'THE SHIFT', ov: '0100', vo: V('time'), dwell: dw('time', 2.8), tdur: 1.9, sub: 'Yen et al., 2018 (26–41%); Lukac et al., NEJM AI, 2025.' },
     { shots: [{ s: S.conveyor }], loc: 'THE CHECK', ov: '0010', vo: V('check'), dwell: dw('check', 2.4), tdur: 1.9, sub: 'The nurse who signs the note is accountable for it. NMC Code.',
       noticed: { at: VEND('check', 's8') + .2, lines: ['Read every line before you sign.', 'Look for what’s missing, not just what’s wrong.'] } },
